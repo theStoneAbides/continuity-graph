@@ -92,6 +92,11 @@ describe('orders', () => {
     expect(prepFor(graph, 'valley', { exclude: ['study'], base: chrono }).works).toEqual(['valley', 'adventures', 'memoirs']);
   });
 
+  it('prepFor puts works missing from base before what they set up', () => {
+    expect(prepFor(graph, 'return', { base: ['memoirs', 'return'] }).works).toEqual(['study', 'adventures', 'memoirs', 'return']);
+    expect(prepFor(graph, 'return', { base: ['return'] }).works).toEqual(['study', 'adventures', 'memoirs', 'return']);
+  });
+
   it('constrainedShuffle is reproducible and respects required links', () => {
     const all = graph.works.map((w) => w.id);
     const a = constrainedShuffle(graph, all, { seed: 42 });

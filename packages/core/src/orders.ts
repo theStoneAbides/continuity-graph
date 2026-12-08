@@ -78,7 +78,10 @@ export interface PrepOptions {
   follow?: FollowRule;
   /** Ignore connections lighter than this (1–3). Default 1. */
   minWeight?: 1 | 2 | 3;
-  /** Order to sort the result by. Default: release order. */
+  /**
+   * Order to sort the result by. Default: release order. Works missing from
+   * `base` go just before the first listed work they set up.
+   */
   base?: readonly WorkId[];
   /** Works to leave out, typically ones already watched. Their prerequisites are still followed. */
   exclude?: Iterable<WorkId>;
@@ -108,7 +111,34 @@ export function prepFor(graph: Graph, targets: WorkId | WorkId[], options: PrepO
   for (const id of options.exclude ?? []) seen.delete(id);
   const base = options.base ?? byRelease(graph).works;
   const names = list.map((t) => graph.work(t).title).join(' + ');
-  return finish(graph, `prep:${list.join('+')}`, `Prep for ${names}`, sortBy(graph, seen, base));
+  const sorted = placeOutsideBase(graph, sortBy(graph, seen, base), base, follows);
+  return finish(graph, `prep:${list.join('+')}`, `Prep for ${names}`, sorted);
+}
+
+/**
+ * Moves works that `base` doesn't list (sortBy puts them at the end) to just
+ * before the first listed work they set up, so setup still comes first, but
+ * never ahead of a placed work that sets them up. Works that set up nothing
+ * on the list stay at the end, in release order.
+ */
+function placeOutsideBase(graph: Graph, ids: WorkId[], base: readonly WorkId[], follows: (c: Connection) => boolean): WorkId[] {
+  const inBase = new Set(base);
+  const outside = ids.filter((id) => !inBase.has(id));
+  if (outside.length === 0) return ids;
+  const listed = new Set(ids);
+  const setsUp = (id: WorkId) => graph.outgoing(id).filter((c) => follows(c) && listed.has(c.to)).map((c) => c.to);
+  const result = ids.filter((id) => inBase.has(id));
+  // sortBy left the outside works in release order.
+  result.push(...outside.filter((id) => setsUp(id).length === 0));
+  // Latest first, so a chain of outside works lands in order.
+  for (const id of outside.filter((id) => setsUp(id).length > 0).reverse()) {
+    const targets = new Set(setsUp(id));
+    const setups = new Set(graph.incoming(id).filter(follows).map((c) => c.from));
+    const first = result.findIndex((x) => targets.has(x));
+    const after = result.reduce((last, x, i) => (setups.has(x) ? i + 1 : last), 0);
+    result.splice(Math.max(first === -1 ? result.length : first, after), 0, id);
+  }
+  return result;
 }
 
 /** Small seeded PRNG so shuffles are reproducible and shareable. */

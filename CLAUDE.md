@@ -65,6 +65,7 @@ Before publishing: `npx @arethetypeswrong/cli --pack . --profile node16` in `pac
 - **Connection** `from -> to` means `from` sets up `to`. Types declare `required`; required links drive `prepFor` and missing-context warnings. Optional `weight` 1–3, `note`, `spoilerBoundary`.
 - **Spoilers**: a work is watched / next / visible / redacted. A thread shows when both ends are watched; its note shows once `spoilerBoundary` is watched too.
 - **Spoiler risks** (`spoilerRisks(graph, order, watched)`): for each unwatched work, the unwatched works later in the order that it may spoil. `builds-on` (it has a connection from that work, any type) is likely; `released-after` (it came out later, so may assume it) is possible. Relative to the watched set; nothing is reordered.
+- **Prep** (`prepFor`) sorts by `base` (default release order); works `base` doesn't list go just before the first listed work they set up, never ahead of a listed work that sets them up.
 - **Orders** return `{ works, notes, warnings }`. Warnings: `payoff-before-setup`, `missing-required`, `duplicate`.
 - **Arc depth**: process arcs by span ascending; depth = 1 + max depth of already-placed arcs whose open intervals overlap.
 - **Progress** is stored by work id under one versioned key; share codes are a bitset over `seq`, base64url, prefixed `a`.
