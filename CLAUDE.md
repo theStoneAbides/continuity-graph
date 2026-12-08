@@ -71,7 +71,7 @@ Before publishing: `npx @arethetypeswrong/cli --pack . --profile node16` in `pac
 
 Done: LICENSE names, git + GitHub (private repo), `packages/react`, demo app, Changesets + CI/release workflows.
 
-1. Before the first publish: make the GitHub repo public (npm provenance requires it), add an `NPM_TOKEN` secret or set up npm trusted publishing for both packages, and allow GitHub Actions to create pull requests (repo settings).
+1. Before the first publish: make the GitHub repo public (npm provenance requires it), add an `NPM_TOKEN` secret or set up npm trusted publishing for both packages, allow GitHub Actions to create pull requests (repo settings), bump past `0.0.0` with a changeset, then set the Actions variable `NPM_PUBLISH=true`. Until that variable is set, the release workflow never publishes (`changeset publish` would publish any version missing from npm, including `0.0.0`).
 2. Start the Bureau against these packages (`pnpm link` / `file:`); publish `0.x` once it runs on them.
 
 Ideas not built yet: episode-level interleaving, character/thematic filters, custom user orders with warnings, order comparison view.

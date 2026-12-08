@@ -1,9 +1,13 @@
 name: Release
 
-# On every push to main, changesets/action either opens or updates a
-# "Version packages" pull request (when there are pending changesets) or,
-# once that pull request is merged, publishes the new versions to npm with
-# provenance. With no pending changesets and nothing unpublished, it does nothing.
+# On every push to main, changesets/action opens or updates a "Version packages"
+# pull request when there are pending changesets.
+#
+# Publishing is OFF until the repository variable NPM_PUBLISH is set to "true"
+# (Settings > Secrets and variables > Actions > Variables). Once on, the action
+# publishes every package whose current version is not on npm yet, with
+# provenance. Note this includes versions that were never released (0.0.0 today),
+# so bump versions before turning it on.
 
 on:
   push:
@@ -33,7 +37,8 @@ jobs:
       - uses: changesets/action@v1
         with:
           version: pnpm version-packages
-          publish: pnpm release
+          # Empty publish command = version PRs only, never publish.
+          publish: ${{ vars.NPM_PUBLISH == 'true' && 'pnpm release' || '' }}
           title: Version packages
           commit: Version packages
         env:
