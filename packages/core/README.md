@@ -42,6 +42,9 @@ const d = arcPath(arcs[0], { step: 56, spine: 220, depthSpacing: 24 }); // SVG p
 - A work is `watched`, `next` (first unwatched), `visible` or `redacted`.
 - A connection's thread shows once **both ends** are watched.
 - Its note shows once its `spoilerBoundary` work is watched too.
+- `spoilerRisks(graph, order, watched)` flags, for an order that differs from
+  release (e.g. story order), which unwatched works may spoil unwatched works
+  placed later: `builds-on` (connected, likely) or `released-after` (possible).
 
 ## Progress
 

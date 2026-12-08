@@ -24,6 +24,7 @@ export {
   type SpoilerPolicy,
   type WorkReference,
 } from './progress.js';
+export { spoilerRisks, type SpoilerRisk, type SpoilerRiskReason, type SpoilerRiskOptions } from './risks.js';
 export { layoutArcs, arcPath, type Arc, type ArcLayout, type ArcPathOptions } from './layout.js';
 export {
   createMemoryStore,

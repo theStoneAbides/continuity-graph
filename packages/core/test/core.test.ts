@@ -16,6 +16,7 @@ import {
   prepFor,
   referencesFor,
   resolveOrder,
+  spoilerRisks,
   timeBudget,
   watchedThrough,
   workVisibility,
@@ -141,6 +142,45 @@ describe('progress and spoilers', () => {
     const r = referencesFor(graph, 'memoirs', new Set(['study', 'adventures', 'memoirs']));
     expect(r.visible.map((x) => `${x.direction}:${x.other}`)).toEqual(['in:adventures']);
     expect(r.hiddenCount).toBe(3);
+  });
+});
+
+describe('spoilerRisks', () => {
+  // study, sign, valley, hound, adventures, memoirs, return, casebook, lastbow
+  const chrono = resolveOrder(graph, data.orders!.find((o) => o.id === 'chronological')!).works;
+  const summary = (m: ReturnType<typeof spoilerRisks>) =>
+    Object.fromEntries([...m].map(([work, risks]) => [work, risks.map((r) => `${r.reason}:${r.spoils}`)]));
+
+  it('flags payoffs before setups first, then later releases, in order position', () => {
+    expect(summary(spoilerRisks(graph, chrono, new Set()))).toEqual({
+      valley: ['builds-on:memoirs', 'released-after:hound', 'released-after:adventures', 'released-after:return'],
+      hound: ['builds-on:memoirs', 'released-after:adventures'],
+      casebook: ['builds-on:lastbow'],
+    });
+  });
+
+  it('carries the connection behind a builds-on risk, including non-required types', () => {
+    const hound = spoilerRisks(graph, chrono, new Set()).get('hound')!;
+    expect(hound[0]!.connection).toMatchObject({ from: 'memoirs', to: 'hound', type: 'mention' });
+  });
+
+  it('treats anything already watched as safe, on either side', () => {
+    expect(summary(spoilerRisks(graph, chrono, new Set(['memoirs', 'casebook'])))).toEqual({
+      valley: ['released-after:hound', 'released-after:adventures', 'released-after:return'],
+      hound: ['released-after:adventures'],
+    });
+  });
+
+  it('can limit warnings to recorded connections', () => {
+    expect(summary(spoilerRisks(graph, chrono, new Set(), { releaseRisks: false }))).toEqual({
+      valley: ['builds-on:memoirs'],
+      hound: ['builds-on:memoirs'],
+      casebook: ['builds-on:lastbow'],
+    });
+  });
+
+  it('finds nothing in release order', () => {
+    expect(spoilerRisks(graph, byRelease(graph).works, new Set()).size).toBe(0);
   });
 });
 
