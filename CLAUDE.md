@@ -4,7 +4,7 @@ Guidance for Claude Code working in this repo. Read `docs/design.md` for the ful
 
 ## What this is
 
-`continuity-graph` (free on npm as of 2026-12-08) is a **franchise-agnostic engine** for:
+`continuity-graph` is a **franchise-agnostic engine** for:
 - watch orders (curated and generated),
 - connection graphs between works (sequel, setup, cameo...),
 - spoiler-safe progress (what a viewer may see given what they've watched),
@@ -71,8 +71,9 @@ Before publishing: `npx @arethetypeswrong/cli --pack . --profile node16` in `pac
 
 Done: LICENSE names, git + GitHub (private repo), `packages/react`, demo app, Changesets + CI/release workflows.
 
-1. Before the first publish: make the GitHub repo public (npm provenance requires it), add an `NPM_TOKEN` secret or set up npm trusted publishing for both packages, allow GitHub Actions to create pull requests (repo settings), bump past `0.0.0` with a changeset, then set the Actions variable `NPM_PUBLISH=true`. Until that variable is set, the release workflow never publishes (`changeset publish` would publish any version missing from npm, including `0.0.0`).
-2. Start the Bureau against these packages (`pnpm link` / `file:`); publish `0.x` once it runs on them.
+**Not publishing to npm for now (decided 2026-12-08).** Distribution is the GitHub repo, made public when the maintainer wants to use it. Don't add changesets, npm tokens, or set `NPM_PUBLISH` unless asked. The Changesets config and `release.yml` stay dormant: publishing only runs when the Actions variable `NPM_PUBLISH=true` (and `changeset publish` would publish any version missing from npm, including `0.0.0`). If npm comes back: public repo (provenance needs it), `NPM_TOKEN` or trusted publishing, Actions allowed to create PRs, bump past `0.0.0`, then set the variable.
+
+1. Start the Bureau against these packages (`pnpm link` / `file:` locally, or a git dependency once the repo is public).
 
 Ideas not built yet: episode-level interleaving, character/thematic filters, custom user orders with warnings, order comparison view.
 

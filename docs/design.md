@@ -8,9 +8,9 @@ Distilled from the planning conversation (2026-12-07). Decisions first, reasons 
 |---|---|---|
 | What | Reusable engine for watch orders, connections, spoilers, arc layout | Unofficial MCU fan guide |
 | Content | None. Example data is public domain (Holmes) | MCU dataset, case-file theme |
-| Distribution | npm, MIT | Static site |
+| Distribution | GitHub repo, MIT (npm publishing deferred) | Static site |
 
-Build the package first, with a real consumer from day one: the `examples/` demo plus the Bureau linked locally (`pnpm link` / `file:`). Publish `0.x` once the Bureau runs on it; `1.0` after the API holds through a second franchise.
+Build the package first, with a real consumer from day one: the `examples/` demo plus the Bureau linked locally (`pnpm link` / `file:`). Publishing to npm is deferred (decided 2026-12-08); the repo goes public on GitHub when it's used. If npm comes back: `0.x` once the Bureau runs on it, `1.0` after the API holds through a second franchise.
 
 ## Architecture: three layers
 
