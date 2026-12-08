@@ -24,11 +24,18 @@ packages/core/        the engine (pure TypeScript, zero runtime deps)
   src/layout.ts       arc nesting layout + SVG path helper
   src/storage.ts      progress stores + share codes
   test/               vitest
+packages/react/       continuity-graph-react: headless hooks/components (React + core are peers)
+  src/useDocket.ts    progress for an order: watched set, visibility, persistence, share codes
+  src/ArcLane.tsx     useArcLane (geometry) + <ArcLane> (aria-hidden SVG)
+  src/CrossRefs.tsx   useCrossRefs + <CrossRefs> (the accessible equivalent of the arcs)
+  test/               vitest + jsdom
 examples/holmes/      public-domain example dataset (used by tests)
+examples/demo/        Vite + React demo on the Holmes data (private, never published)
 docs/design.md        design decisions and rationale
+.changeset/           Changesets config; .github/workflows/ has CI and release
 ```
 
-Planned: `packages/react` (headless components/hooks: `useDocket`, `<ArcLane>`, `<CrossRefs>`), React as a **peer** dependency; `examples/` demo app.
+React and the demo typecheck/test against core's `src/` (tsconfig `paths`, vitest/vite aliases); only `tsup` builds resolve the published `dist/`.
 
 ## Commands
 
@@ -37,8 +44,10 @@ pnpm install
 pnpm test        # vitest
 pnpm typecheck
 pnpm build       # tsup -> ESM + CJS + .d.ts
+pnpm dev         # demo app
+pnpm changeset   # describe a change for the next release
 ```
-Before publishing: `npx @arethetypeswrong/cli --pack .` in `packages/core`.
+Before publishing: `npx @arethetypeswrong/cli --pack . --profile node16` in `packages/core` and `packages/react` (CI runs it; the legacy node10 resolver cannot see the `/validate` subpath, which is accepted).
 
 ## Rules
 
@@ -60,11 +69,10 @@ Before publishing: `npx @arethetypeswrong/cli --pack .` in `packages/core`.
 
 ## Status / next steps
 
-1. Fill in `[YOUR NAME]` in LICENSE files.
-2. `git init`, first commit, push to GitHub.
-3. Build `packages/react` against the Holmes example.
-4. Add a small demo app in `examples/`.
-5. Changesets + GitHub Action publishing to npm with provenance; publish `0.x` once the Bureau runs on it.
+Done: LICENSE names, git + GitHub (private repo), `packages/react`, demo app, Changesets + CI/release workflows.
+
+1. Before the first publish: make the GitHub repo public (npm provenance requires it), add an `NPM_TOKEN` secret or set up npm trusted publishing for both packages, and allow GitHub Actions to create pull requests (repo settings).
+2. Start the Bureau against these packages (`pnpm link` / `file:`); publish `0.x` once it runs on them.
 
 Ideas not built yet: episode-level interleaving, character/thematic filters, custom user orders with warnings, order comparison view.
 

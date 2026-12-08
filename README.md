@@ -51,10 +51,17 @@ versioned key and falls back to memory when storage is unavailable.
 using each work's `seq`, so progress can move between devices without a server.
 Never reuse or renumber a `seq`.
 
+## React
+
+`continuity-graph-react` (in `packages/react`) adds headless hooks and
+components on top: `useDocket` for progress, `<ArcLane>` for the threads and
+`<CrossRefs>` for their accessible text equivalent.
+
 ## Example
 
 `examples/holmes/dataset.json` is a small public-domain dataset (Conan Doyle's
-Sherlock Holmes books) used by the tests and as a template.
+Sherlock Holmes books) used by the tests and as a template. `examples/demo` is
+a small React app built on it (`pnpm dev`).
 
 ## Credits
 

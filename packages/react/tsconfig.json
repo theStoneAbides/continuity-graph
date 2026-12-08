@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    // Typecheck against core's source so `pnpm typecheck` works without building core first.
+    "paths": { "continuity-graph": ["../core/src/index.ts"] }
+  },
+  "include": ["src", "test"]
+}
