@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "franchise": {
+    "id": "holmes",
+    "name": "Sherlock Holmes (Doyle canon)",
+    "universeLabel": "Canon",
+    "connectionTypes": [
+      { "id": "sequel", "label": "Sequel", "required": true, "style": { "line": "solid", "width": 2 } },
+      { "id": "setup", "label": "Sets up", "required": true, "style": { "line": "dashed", "width": 2 } },
+      { "id": "mention", "label": "Mentions", "required": false, "style": { "line": "dotted", "width": 1.5 } }
+    ],
+    "designationStatuses": [
+      { "id": "original", "label": "Original author" }
+    ]
+  },
+  "universes": [
+    { "id": "doyle", "designation": "Canon", "name": "Arthur Conan Doyle's original stories", "status": "original" }
+  ],
+  "works": [
+    { "id": "study", "seq": 1, "title": "A Study in Scarlet", "kind": "novel", "releaseDate": "1887-11", "universe": "doyle", "runtimeMinutes": 240 },
+    { "id": "sign", "seq": 2, "title": "The Sign of the Four", "kind": "novel", "releaseDate": "1890-02", "universe": "doyle", "runtimeMinutes": 240 },
+    { "id": "adventures", "seq": 3, "title": "The Adventures of Sherlock Holmes", "kind": "collection", "releaseDate": "1892-10", "universe": "doyle", "runtimeMinutes": 600 },
+    { "id": "memoirs", "seq": 4, "title": "The Memoirs of Sherlock Holmes", "kind": "collection", "releaseDate": "1893-12", "universe": "doyle", "runtimeMinutes": 560 },
+    { "id": "hound", "seq": 5, "title": "The Hound of the Baskervilles", "kind": "novel", "releaseDate": "1902-03", "universe": "doyle", "runtimeMinutes": 330 },
+    { "id": "return", "seq": 6, "title": "The Return of Sherlock Holmes", "kind": "collection", "releaseDate": "1905-03", "universe": "doyle", "runtimeMinutes": 640 },
+    { "id": "valley", "seq": 7, "title": "The Valley of Fear", "kind": "novel", "releaseDate": "1915", "universe": "doyle", "runtimeMinutes": 320 },
+    { "id": "lastbow", "seq": 8, "title": "His Last Bow", "kind": "collection", "releaseDate": "1917-10", "universe": "doyle", "runtimeMinutes": 450 },
+    { "id": "casebook", "seq": 9, "title": "The Case-Book of Sherlock Holmes", "kind": "collection", "releaseDate": "1927-06", "universe": "doyle", "runtimeMinutes": 560 }
+  ],
+  "connections": [
+    { "from": "study", "to": "sign", "type": "sequel", "weight": 3, "note": "The partnership from the first novel continues at Baker Street.", "spoilerBoundary": "sign" },
+    { "from": "study", "to": "adventures", "type": "setup", "weight": 2, "note": "Introduces Holmes, Watson and their rooms at Baker Street.", "spoilerBoundary": "study" },
+    { "from": "adventures", "to": "memoirs", "type": "sequel", "weight": 2, "note": "The second run of short stories.", "spoilerBoundary": "memoirs" },
+    { "from": "memoirs", "to": "return", "type": "sequel", "weight": 3, "note": "Picks up directly from the end of the previous collection.", "spoilerBoundary": "return" },
+    { "from": "memoirs", "to": "valley", "type": "setup", "weight": 2, "note": "A story set earlier that leans on a villain introduced in the previous collection.", "spoilerBoundary": "valley" },
+    { "from": "memoirs", "to": "hound", "type": "mention", "weight": 1, "note": "Published after the previous collection but set earlier in Holmes's career.", "spoilerBoundary": "hound" },
+    { "from": "return", "to": "lastbow", "type": "sequel", "weight": 2, "note": "Later cases, closing with Holmes's final outing.", "spoilerBoundary": "lastbow" },
+    { "from": "lastbow", "to": "casebook", "type": "sequel", "weight": 1, "note": "The last stories published.", "spoilerBoundary": "casebook" }
+  ],
+  "orders": [
+    {
+      "id": "chronological",
+      "name": "Chronological (illustrative)",
+      "description": "Rough in-story order at the book level. Illustrative only: several collections span many years.",
+      "items": ["study", "sign", "valley", "hound", "adventures", "memoirs", "return", "casebook", "lastbow"]
+    }
+  ]
+}
