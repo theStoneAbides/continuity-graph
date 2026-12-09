@@ -9,7 +9,7 @@ viewer may safely see, and the geometry to draw connection threads alongside a
 list. Rendering is up to you.
 
 ```ts
-import { createGraph, byRelease, prepFor, workVisibility, referencesFor, layoutArcs, arcPath } from 'continuity-graph';
+import { createGraph, byRelease, prepFor, workVisibility, referencesFor, timeProgress, layoutArcs, arcPath } from 'continuity-graph';
 import { validateDataset } from 'continuity-graph/validate';
 
 const { ok, issues } = validateDataset(data); // run in CI or at build time
@@ -21,6 +21,7 @@ const watched = new Set(['iron-man', 'hulk']);
 
 const visibility = workVisibility(order, watched);       // watched | next | visible | redacted
 const refs = referencesFor(graph, 'iron-man', watched);  // visible cross-refs + hidden count
+const time = timeProgress(graph, order.works, watched);  // watched / total minutes, untimed works listed
 
 const { arcs } = layoutArcs(order, graph.connections, {
   include: (c) => watched.has(c.from) && watched.has(c.to),

@@ -24,6 +24,38 @@ export function nextUp(order: readonly WorkId[], watched: ReadonlySet<WorkId>): 
   return order.find((id) => !watched.has(id));
 }
 
+/** Progress through a list measured by running time rather than by count. */
+export interface TimeProgress {
+  /** Runtime of the watched works on the list, in minutes. */
+  watchedMinutes: number;
+  /** Runtime of every work on the list, in minutes. */
+  totalMinutes: number;
+  /** watchedMinutes / totalMinutes, from 0 to 1 (0 for an empty list). */
+  fraction: number;
+  /** Works on the list with no runtime: left out of both totals, so callers can say so. */
+  untimed: WorkId[];
+}
+
+/**
+ * How far through `works` a viewer is by running time. A long season counts
+ * for more than a short film, which a count of titles can't show.
+ */
+export function timeProgress(graph: Graph, works: readonly WorkId[], watched: ReadonlySet<WorkId>): TimeProgress {
+  let watchedMinutes = 0;
+  let totalMinutes = 0;
+  const untimed: WorkId[] = [];
+  for (const id of works) {
+    const minutes = graph.work(id).runtimeMinutes;
+    if (!minutes) {
+      untimed.push(id);
+      continue;
+    }
+    totalMinutes += minutes;
+    if (watched.has(id)) watchedMinutes += minutes;
+  }
+  return { watchedMinutes, totalMinutes, fraction: totalMinutes ? watchedMinutes / totalMinutes : 0, untimed };
+}
+
 /** Per-work visibility for an order. */
 export function workVisibility(
   order: readonly WorkId[],

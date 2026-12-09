@@ -19,6 +19,8 @@ export {
   workVisibility,
   connectionVisibility,
   referencesFor,
+  timeProgress,
+  type TimeProgress,
   type WorkVisibility,
   type ConnectionVisibility,
   type SpoilerPolicy,

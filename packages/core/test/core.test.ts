@@ -18,6 +18,7 @@ import {
   resolveOrder,
   spoilerRisks,
   timeBudget,
+  timeProgress,
   watchedThrough,
   workVisibility,
   type Dataset,
@@ -141,6 +142,16 @@ describe('progress and spoilers', () => {
     expect(connectionVisibility(c, new Set(['study']))).toBe('hidden');
     expect(connectionVisibility(c, new Set(['study', 'adventures']))).toBe('line');
     expect(connectionVisibility(c, new Set(['study', 'adventures', 'sign']))).toBe('full');
+  });
+
+  it('measures progress by running time, setting aside works without one', () => {
+    const p = timeProgress(graph, ['study', 'adventures', 'memoirs'], new Set(['adventures', 'hound']));
+    expect(p).toEqual({ watchedMinutes: 600, totalMinutes: 1400, fraction: 600 / 1400, untimed: [] });
+    expect(timeProgress(graph, [], new Set()).fraction).toBe(0);
+
+    const untimed = createGraph({ ...data, works: data.works.map((w) => (w.id === 'sign' ? { ...w, runtimeMinutes: undefined } : w)) });
+    const q = timeProgress(untimed, ['study', 'sign'], new Set(['study', 'sign']));
+    expect(q).toEqual({ watchedMinutes: 240, totalMinutes: 240, fraction: 1, untimed: ['sign'] });
   });
 
   it('lists visible references and counts hidden ones', () => {

@@ -20,7 +20,7 @@ packages/core/        the engine (pure TypeScript, zero runtime deps)
   src/validate.ts     dataset validator (separate entry: continuity-graph/validate)
   src/graph.ts        indexes over a dataset
   src/orders.ts       byRelease, resolveOrder, prepFor, timeBudget, constrainedShuffle, analyzeOrder
-  src/progress.ts     spoiler visibility rules
+  src/progress.ts     spoiler visibility rules, timeProgress (progress by running time)
   src/risks.ts        spoilerRisks: what an order may spoil, given what's watched
   src/layout.ts       arc nesting layout + SVG path helper
   src/storage.ts      progress stores + share codes
