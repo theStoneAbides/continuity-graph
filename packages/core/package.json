@@ -1,6 +1,6 @@
 {
   "name": "continuity-graph",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Franchise-agnostic watch orders, connection graphs, spoiler-safe progress and arc-diagram layout. Zero runtime dependencies.",
   "license": "MIT",
   "type": "module",

@@ -84,3 +84,11 @@ Ideas not built yet: episode-level interleaving, character/thematic filters, cus
 
 - The project is built with AI assistance; keep the README note saying so ("Built with AI assistance (Claude). All code and data reviewed by the maintainer.").
 - License: MIT.
+
+## Versions
+
+The Bureau of Branch Records site pins an engine version by git tag (its
+`engine-version` file), so tag releases here: bump `version` in both
+`packages/*/package.json` together, commit, tag `vX.Y.Z` on `main` and push
+the tag. Pre-1.0, a minor bump may change the API. Never move or delete a
+tag once pushed: a site release may build from it.

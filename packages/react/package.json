@@ -1,6 +1,6 @@
 {
   "name": "continuity-graph-react",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Headless React hooks and components for continuity-graph: progress, arc lanes and spoiler-safe cross-references.",
   "license": "MIT",
   "type": "module",
